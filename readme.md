@@ -2,7 +2,7 @@
 
 <!-- cspell:ignore llms -->
 
-The website of [RIPTIDE](https://github.com/chasingdaylight/riptide), a native Windows IDE with a visual form designer for C and Zig: <https://riptidecode.com>.
+The website of [RIPTIDE](https://github.com/riptide-editor/riptide), a native Windows IDE with a visual form designer for C and Zig: <https://riptidecode.com>.
 
 There is almost no text here. The home page is RIPTIDE's readme, and the guide, the forms reference and the design are the files in its `docs/`, all taken from a checkout of RIPTIDE's `main` each time the site is built. To change a page, change it there.
 
@@ -24,7 +24,7 @@ The site is built with [Zine](https://zine-ssg.io), a static site generator writ
 The site needs Zig 0.17.1 and a checkout of RIPTIDE with its history (the pages show when they last changed); its submodules are not needed. The first build fetches Zine and compiles it, which takes some minutes.
 
 ```sh
-git clone https://github.com/chasingdaylight/riptide.git ../riptide
+git clone https://github.com/riptide-editor/riptide.git ../riptide
 zig build                     # the site, in zig-out/public
 zig build -Driptide=DIR       # from another checkout of RIPTIDE
 zig build serve               # Zine's live server
