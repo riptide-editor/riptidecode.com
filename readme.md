@@ -1,7 +1,5 @@
 # riptidecode.com
 
-<!-- cspell:ignore llms -->
-
 The website of [RIPTIDE](https://github.com/riptide-editor/riptide), a native Windows IDE with a visual form designer for C and Zig: <https://riptidecode.com>.
 
 There is almost no text here. The home page is RIPTIDE's readme, and the guide, the forms reference and the design are the files in its `docs/`, all taken from a checkout of RIPTIDE's `main` each time the site is built. To change a page, change it there.

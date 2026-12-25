@@ -1,7 +1,5 @@
 # Notes for coding agents
 
-<!-- cspell:ignore llms -->
-
 What a coding agent needs to know besides the [readme](readme.md), which says how the site is built and published and how the mirror follows it.
 
 ## Where things are
