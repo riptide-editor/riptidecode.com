@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark light">
+    <title :text="$page.custom.get('head_title')"></title>
+    <meta name="description" content="A native Windows IDE with a visual form designer for C and Zig.">
+    <link rel="icon" href="$site.asset('favicon.svg').link()" type="image/svg+xml">
+    <link rel="alternate" type="text/markdown" href="$page.custom.get('markdown')">
+    <link rel="stylesheet" href="$site.asset('style.css').link()">
+    <script src="$site.asset('theme.js').link()"></script>
+    <script defer src="$site.asset('site.js').link()" data-search="$site.asset('search.json').link()"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="$site.page('').link()">RIPTIDE</a>
+      <nav aria-label="Pages" :html="$page.custom.get('nav')"></nav>
+      <div id="search" hidden>
+        <input type="search" placeholder="Search" autocomplete="off" aria-label="Search">
+        <div id="results" hidden></div>
+      </div>
+      <button id="contents-toggle" type="button" aria-controls="contents" aria-expanded="false" hidden>Contents</button>
+      <button id="theme-toggle" type="button" hidden>Light</button>
+    </header>
+    <div class="page" id="body"><super></div>
+    <footer>
+      <span :text="$page.custom.get('version')"></span> · <a href="$page.custom.get('github')">Source, issues and licenses</a>
+    </footer>
+  </body>
+</html>

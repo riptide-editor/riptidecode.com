@@ -1,0 +1,20 @@
+.{
+    .name = .riptidecode_com,
+    .fingerprint = 0xcaef38c5fedb3c70,
+    .version = "0.0.0",
+    .minimum_zig_version = "0.17.1",
+    .dependencies = .{
+        .zine = .{
+            .url = "git+https://github.com/kristoff-it/zine?ref=v0.14.1#6cacc90b1dfdc414859683e85e05c93602a4afd1",
+            .hash = "zine-0.14.1-ou6nIFeNFwCxFPt29bP6F-PubAggNwx148VrLX4Oo4zN",
+        },
+    },
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "pages.txt",
+        "riptide.txt",
+        "site",
+        "tools",
+    },
+}

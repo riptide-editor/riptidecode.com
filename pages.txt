@@ -1,0 +1,7 @@
+# The site's pages, in the order of its menu: the file in RIPTIDE's
+# repository, its place on the site (`/` is the home page), its name in the
+# menu. A link to a file that is not listed goes to RIPTIDE's repository.
+readme.md / Overview
+docs/guide.md guide Guide
+docs/forms.md forms Forms
+docs/design.md design Design

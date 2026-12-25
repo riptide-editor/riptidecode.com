@@ -1,0 +1,8 @@
+# RIPTIDE
+
+> Randy's Interface Prototyping Toolkit IDE: a native Windows IDE (x64) with a visual form designer for programs in C and Zig that use plain Win32, with an editor, language servers, a debugger, a terminal and Git. There is no release yet; it is built from source.
+
+- [Overview](readme.md): what RIPTIDE is, its state, building and running it
+- [Guide](docs/guide.md): what it does and how to use it, with keys and settings
+- [Forms](docs/forms.md): the files the designer reads and writes, field by field
+- [Design](docs/design.md): how RIPTIDE is made, why, and what is planned

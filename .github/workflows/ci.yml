@@ -1,0 +1,65 @@
+# Checks every pull request into main: the site builds, and the linters pass.
+# Nothing runs for dev; by hand on a branch, `gh workflow run CI --ref BRANCH`.
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  ZIG_VERSION: 0.17.1
+
+jobs:
+  build:
+    name: Build
+    uses: ./.github/workflows/site.yml
+    with:
+      ref: ${{ github.sha }}
+
+  lint:
+    name: Lint
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: randyos-org/setup-zig@bd9719185e5350e25dfaed832f37f7e869f47469 # node24: v2.2.1 on Node.js 24, until upstream releases it
+        with:
+          version: ${{ env.ZIG_VERSION }}
+          use-cache: false
+
+      - name: zig fmt
+        run: zig fmt --check build.zig tools
+
+      - name: Markdown
+        run: source .github/workflows/linters.sh && npx --yes "markdownlint-cli2@$MARKDOWNLINT_CLI2_VERSION" "**/*.md"
+
+      - name: Spelling
+        run: bash .github/workflows/spelling.sh
+
+  ci:
+    name: CI
+    # the one check main's ruleset requires: passes when every job passed
+    if: always()
+    needs: [build, lint]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Every job passed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "$RESULTS"
+          for result in $RESULTS; do [ "$result" = success ] || exit 1; done

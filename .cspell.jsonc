@@ -1,0 +1,30 @@
+{
+  "version": "0.2",
+  "ignorePaths": [
+    ".git/**",
+    "zig-pkg/**",
+    ".zig-cache/**",
+    "zig-out/**",
+    // RIPTIDE's checkout, and what the build writes from it
+    "riptide/**",
+    "site/content/**",
+    "site/assets/search.json"
+  ],
+  "dictionaryDefinitions": [
+    {
+      "name": "project-words",
+      "path": ".vscode/ltex.dictionary.en-US.txt",
+      "addWords": true
+    }
+  ],
+  "dictionaries": [
+    "bash",
+    "win32",
+    "zig",
+    "project-words"
+  ],
+  "allowCompoundWords": true,
+  "ignoreRegExpList": [
+    "/-D.*/"
+  ]
+}

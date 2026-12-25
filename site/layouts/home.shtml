@@ -1,0 +1,9 @@
+<extend template="base.shtml">
+<div id="body">
+  <main>
+    <h1 :text="$page.title"></h1>
+    <p class="state"><span>Pre-release</span> <span>Windows x64</span> <span>No download yet</span></p>
+    <p class="actions"><a class="primary" href="$site.page('guide').link()">Read the guide</a> <a href="$page.custom.get('github')">Source on GitHub</a></p>
+    <div class="content" :html="$page.content()"></div>
+  </main>
+</div>

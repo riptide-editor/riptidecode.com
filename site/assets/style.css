@@ -1,0 +1,470 @@
+/* The colors are those of RIPTIDE's default dark theme
+   (src/ui/themes/presets/default_dark.mdesk there), and a light set. */
+:root {
+  color-scheme: dark;
+  --background: #1f1f1f;
+  --raised: #2b2b2b;
+  --tab: #333;
+  --border: #404040;
+  --text: #e5e5e5;
+  --weak: #a4a4a4;
+  --accent: #2392eb;
+  --link: #6cb8f5;
+  --pop: #675331;
+  --bar: #2c5b36;
+  --bar-text: #e3f5d3;
+  --code: #ececec;
+  --code-keyword: #a3abb0;
+  --code-string: #9cb198;
+  --code-comment: #86a081;
+  --code-type: #ceaf64;
+  --code-name: #a7dae8;
+  --header: 3.25rem;
+  --font: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-code: "Cascadia Mono", Consolas, ui-monospace, Menlo, monospace;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --background: #fff;
+  --raised: #f4f4f4;
+  --tab: #eaeaea;
+  --border: #d0d0d0;
+  --text: #222;
+  --weak: #606060;
+  --link: #0b62a8;
+  --pop: #f0dfbd;
+  --code: #222;
+  --code-keyword: #59636a;
+  --code-string: #3f6b37;
+  --code-comment: #587052;
+  --code-type: #7d5c0b;
+  --code-name: #14647c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  /* a jump to a heading stops below the header */
+  scroll-padding-top: calc(var(--header) + 1rem);
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font: 1rem/1.6 var(--font);
+}
+
+a {
+  color: var(--link);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* the header: the pages as RIPTIDE's tabs */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+  height: var(--header);
+  padding: 0 1rem;
+  background: var(--background);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  align-self: center;
+  color: var(--text);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+}
+
+header nav {
+  display: flex;
+  flex: 1;
+  gap: 0.25rem;
+}
+
+header nav a {
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--border);
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+  color: var(--weak);
+  text-decoration: none;
+}
+
+header nav a:hover {
+  color: var(--text);
+}
+
+header nav a[aria-current] {
+  background: var(--tab);
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+header button,
+#search input {
+  height: 2rem;
+  padding: 0 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--raised);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+header button {
+  cursor: pointer;
+}
+
+header button,
+#search {
+  align-self: center;
+}
+
+#contents-toggle {
+  display: none;
+}
+
+#search {
+  position: relative;
+}
+
+#search input {
+  width: 14rem;
+}
+
+#results {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  right: 0;
+  width: 32rem;
+  max-height: 70vh;
+  overflow-y: auto;
+  background: var(--raised);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 50%);
+}
+
+#results a,
+#results p {
+  display: block;
+  margin: 0;
+  padding: 0.5rem 0.8rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  text-decoration: none;
+}
+
+#results a:hover,
+#results a:focus {
+  background: var(--pop);
+}
+
+#results span {
+  margin-left: 0.5rem;
+  color: var(--weak);
+  font-size: 0.85rem;
+}
+
+#results small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+/* the page */
+.page {
+  display: grid;
+  flex: 1;
+  gap: 2.5rem;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+.page:has(#contents) {
+  grid-template-columns: 17rem minmax(0, 50rem);
+  justify-content: center;
+}
+
+.page:not(:has(#contents)) {
+  max-width: 62rem;
+}
+
+main {
+  min-width: 0;
+}
+
+h1, h2, h3, h4 {
+  margin: 2em 0 0.5em;
+  line-height: 1.25;
+}
+
+h1 {
+  margin-top: 0;
+}
+
+h2 {
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.content :is(h1, h2, h3, h4, h5, h6) a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.meta {
+  color: var(--weak);
+  font-size: 0.9rem;
+}
+
+.content {
+  overflow-wrap: break-word;
+}
+
+.content img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+}
+
+table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: var(--tab);
+}
+
+code {
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  background: var(--raised);
+  color: var(--code);
+  font: 0.9em var(--font-code);
+}
+
+pre {
+  overflow-x: auto;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  background: var(--raised);
+  line-height: 1.45;
+}
+
+pre code {
+  padding: 0;
+  background: none;
+}
+
+/* the code Zine highlights, by its tree-sitter captures */
+:is(.keyword, .keyword_modifier, .keyword_type, .keyword_function, .keyword_return,
+  .keyword_exception, .keyword_import, .operator, .delimiter, .punctuation_bracket,
+  .punctuation_delimiter) {
+  color: var(--code-keyword);
+}
+
+:is(.string, .character, .number, .boolean, .constant_builtin) {
+  color: var(--code-string);
+}
+
+.type_builtin,
+.type:not(.variable) {
+  color: var(--code-type);
+}
+
+.property,
+.variable_member:not(.type) {
+  color: var(--code-name);
+}
+
+pre .comment {
+  color: var(--code-comment);
+}
+
+/* the contents of the page */
+#contents {
+  position: sticky;
+  top: calc(var(--header) + 1rem);
+  align-self: start;
+  max-height: calc(100vh - var(--header) - 2rem);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  font-size: 0.9rem;
+}
+
+.toc ul {
+  margin: 0;
+  padding-left: 0.9rem;
+  list-style: none;
+}
+
+.toc > ul,
+.toc > ul > li > ul {
+  padding-left: 0;
+}
+
+.toc a {
+  display: block;
+  padding: 0.15rem 0;
+  color: var(--weak);
+  text-decoration: none;
+}
+
+.toc a:hover {
+  color: var(--text);
+}
+
+/* the home page */
+.page:not(:has(#contents)) h1 {
+  font-size: 2.75rem;
+  letter-spacing: 0.04em;
+}
+
+.state span {
+  display: inline-block;
+  padding: 0.1rem 0.7rem;
+  background: var(--pop);
+}
+
+.actions a {
+  display: inline-block;
+  margin: 0 0.5rem 0.5rem 0;
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.actions a:hover {
+  border-color: var(--accent);
+}
+
+.actions .primary {
+  background: #1a6fb5;
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* the footer: RIPTIDE's status bar */
+footer {
+  padding: 0.4rem 1rem;
+  background: var(--bar);
+  color: var(--bar-text);
+  font-size: 0.9rem;
+}
+
+footer a {
+  color: inherit;
+}
+
+@media (max-width: 1000px) {
+  .page:has(#contents) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  #contents {
+    position: static;
+    max-height: none;
+  }
+
+  /* with the script the contents open from the header's button */
+  #contents-toggle {
+    display: block;
+  }
+
+  [data-script] #contents {
+    display: none;
+    position: fixed;
+    inset: var(--header) 0 0;
+    z-index: 1;
+    padding: 1rem;
+    background: var(--background);
+    font-size: 1rem;
+  }
+
+  [data-contents] #contents {
+    display: block;
+  }
+
+  [data-contents] body {
+    overflow: hidden;
+  }
+}
+
+/* a phone: the header takes two rows, the tabs the second */
+@media (max-width: 720px) {
+  :root {
+    --header: 5.5rem;
+  }
+
+  header {
+    flex-wrap: wrap;
+    align-content: space-between;
+    padding: 0.5rem 0.75rem 0;
+    gap: 0.4rem;
+  }
+
+  header nav {
+    order: 1;
+    flex: 1 0 100%;
+  }
+
+  header nav a {
+    flex: 1;
+    padding: 0.35rem 0.25rem;
+    text-align: center;
+  }
+
+  #search {
+    flex: 1;
+    position: static;
+  }
+
+  #search input {
+    width: 100%;
+  }
+
+  #results {
+    top: var(--header);
+    left: 0.5rem;
+    right: 0.5rem;
+    width: auto;
+  }
+}
