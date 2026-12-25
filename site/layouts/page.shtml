@@ -1,0 +1,11 @@
+<extend template="base.shtml">
+<div id="body">
+  <aside id="contents" aria-label="On this page">
+    <div class="toc" :html="$page.toc()"></div>
+  </aside>
+  <main>
+    <h1 :text="$page.title"></h1>
+    <p class="meta">Last changed <span :text="$page.date.format('January 02, 2006')"></span> · <a href="$page.custom.get('source')">Source</a></p>
+    <div class="content" :html="$page.content()"></div>
+  </main>
+</div>
