@@ -1,0 +1,82 @@
+# Publishes the website at riptidecode.com with GitHub Pages: site.yml builds
+# it, from main here and main of RIPTIDE.
+#
+# Runs on every push to main, every day (a change to RIPTIDE's pages does not
+# start it), and by hand (`gh workflow run pages.yml`).
+name: Site
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "29 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    name: Build
+    uses: ./.github/workflows/site.yml
+    with:
+      ref: ${{ github.sha }}
+
+  deploy:
+    name: Publish
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  # The mirror is another repository's Pages site, under another domain, which
+  # builds this repository itself. A commit there starts its build and records
+  # what it built. It is made with a deploy key that can write to that
+  # repository and nothing else (the secret MIRROR_DEPLOY_KEY); while there is
+  # none, the mirror follows by its daily build alone.
+  mirror:
+    name: Start the mirror's build
+    needs: [build, deploy]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      HAS_KEY: ${{ secrets.MIRROR_DEPLOY_KEY != '' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: env.HAS_KEY == 'true'
+        with:
+          repository: emanspeaks/riptide-docs
+          ssh-key: ${{ secrets.MIRROR_DEPLOY_KEY }}
+
+      - name: Record the commits to build
+        if: env.HAS_KEY == 'true'
+        env:
+          SITE_SHA: ${{ needs.build.outputs.site }}
+          RIPTIDE_SHA: ${{ needs.build.outputs.riptide }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          printf '%s\n%s\n' "$SITE_SHA" "$RIPTIDE_SHA" > source.txt
+          git add source.txt
+          if git diff --cached --quiet; then
+            echo "The mirror already has these commits."
+            exit 0
+          fi
+          git commit -q -m "Build riptidecode.com@${SITE_SHA::7}, riptide@${RIPTIDE_SHA::7}"
+          git push -q

@@ -1,0 +1,91 @@
+# Builds the website from this repository and RIPTIDE's, and uploads it as
+# the Pages artifact. Called by pages.yml and ci.yml here and by the mirror's
+# workflow (emanspeaks/riptide-docs), so that both sites are built the same
+# way from one definition.
+name: Build the site
+
+on:
+  workflow_call:
+    inputs:
+      ref:
+        description: Branch, tag or commit of riptide-editor/riptidecode.com to build
+        type: string
+        default: main
+      riptide_ref:
+        description: Branch, tag or commit of RIPTIDE to take the pages from
+        type: string
+        default: main
+    outputs:
+      site:
+        description: The commit of riptide-editor/riptidecode.com that was built
+        value: ${{ jobs.build.outputs.site }}
+      riptide:
+        description: The commit of RIPTIDE the pages came from
+        value: ${{ jobs.build.outputs.riptide }}
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+# The Zig that builds the site: keep it as in build.zig.zon.
+env:
+  ZIG_VERSION: 0.17.1
+
+jobs:
+  build:
+    name: Build the site
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      site: ${{ steps.commits.outputs.site }}
+      riptide: ${{ steps.commits.outputs.riptide }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: riptide-editor/riptidecode.com
+          ref: ${{ inputs.ref }}
+
+      - name: Read where RIPTIDE's repository is
+        id: source
+        run: echo "repository=$(cat riptide.txt)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ steps.source.outputs.repository }}
+          ref: ${{ inputs.riptide_ref }}
+          path: riptide
+          fetch-depth: 0 # the page dates come from git history
+
+      - name: Note the commits
+        id: commits
+        run: |
+          echo "site=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "riptide=$(git -C riptide rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - uses: randyos-org/setup-zig@bd9719185e5350e25dfaed832f37f7e869f47469 # node24: v2.2.1 on Node.js 24, until upstream releases it
+        with:
+          version: ${{ env.ZIG_VERSION }}
+          # a canceled run saves a half-built cache, and the next run fails on its missing files
+          use-cache: false
+
+      - name: Test the generator
+        run: zig build test
+
+      - name: Build the site
+        run: zig build -Driptide=riptide
+
+      # the site is served under more than one domain, so no page may carry
+      # the address Zine was given
+      - name: No page names the site's own address
+        run: |
+          if grep -rIl -e 'riptide\.invalid' zig-out/public; then
+            echo "::error::these pages name the site's own address"
+            exit 1
+          fi
+
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: zig-out/public
