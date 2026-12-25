@@ -1,0 +1,11 @@
+.zig-cache/
+zig-out/
+zig-pkg/
+.local-gitignore
+
+# where CI checks RIPTIDE out
+/riptide/
+
+# written by tools/gen from RIPTIDE's Markdown
+/site/content/
+/site/assets/search.json
