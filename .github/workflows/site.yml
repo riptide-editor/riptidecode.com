@@ -71,6 +71,10 @@ jobs:
           # a canceled run saves a half-built cache, and the next run fails on its missing files
           use-cache: false
 
+      # a dropped connection while fetching Zine's dependencies failed runs
+      - name: Fetch the dependencies
+        run: bash .github/workflows/fetch.sh
+
       - name: Test the generator
         run: zig build test
 
