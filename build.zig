@@ -5,8 +5,6 @@
 //!   zig build serve -Driptide=DIR    Zine's live server
 //!   zig build test                   the generator's tests
 
-// cspell:ignore llms
-
 const std = @import("std");
 const zine = @import("zine");
 
